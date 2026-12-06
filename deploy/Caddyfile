@@ -1,0 +1,34 @@
+@DOMAIN@ {
+	root * /var/www/hp2080/current
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+		Permissions-Policy "camera=(self), microphone=(self), geolocation=(), payment=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' wss://@DOMAIN@ blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+	}
+
+	@hidden path /dev /dev/* /api/tamper /api/tamper/*
+	handle @hidden {
+		respond "Not found" 404
+	}
+
+	@api path /api /api/* /ws /ws/*
+	handle @api {
+		reverse_proxy 127.0.0.1:3001
+	}
+
+	@assets path /assets/* /mediapipe/*
+	handle @assets {
+		file_server
+	}
+
+	handle {
+		header Cache-Control no-cache
+		try_files {path} /index.html
+		file_server
+	}
+}

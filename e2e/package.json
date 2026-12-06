@@ -1,0 +1,11 @@
+{
+  "name": "hp-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "smoke": "pnpm install --ignore-workspace --frozen-lockfile && playwright install --no-shell chromium && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

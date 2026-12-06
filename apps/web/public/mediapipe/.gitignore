@@ -1,0 +1,5 @@
+# JS bundle + WASM are copied from node_modules by scripts/copy-mediapipe.mjs (before dev/build).
+# Only the face model is committed, so a cold start needs no network (D-014).
+*
+!.gitignore
+!face_landmarker.task

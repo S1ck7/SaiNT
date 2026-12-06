@@ -1,0 +1,25 @@
+[Unit]
+Description=Humanity Protocol API
+After=network.target
+
+[Service]
+Type=simple
+User=hp2080
+Group=hp2080
+WorkingDirectory=/srv/hp2080/apps/api
+EnvironmentFile=/etc/hp2080.env
+Environment=NODE_ENV=production
+Environment=HP_LEDGER_PATH=/var/lib/hp2080/ledger.sqlite
+ExecStart=/opt/hp2080/node/bin/node --import tsx src/index.ts
+StateDirectory=hp2080
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

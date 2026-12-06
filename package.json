@@ -1,0 +1,25 @@
+{
+  "name": "humanity-protocol-2080",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "concurrently --kill-others --names web,api \"pnpm --filter @hp/web dev\" \"pnpm --filter @hp/api dev\"",
+    "build": "pnpm --filter @hp/web build",
+    "start": "pnpm --filter @hp/api exec tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "pnpm --dir e2e run smoke",
+    "e2e:prod": "node e2e/runProd.mjs",
+    "check:bundle": "node scripts/check-bundle.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "concurrently": "^9.2.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "vitest": "^4.1.0"
+  }
+}

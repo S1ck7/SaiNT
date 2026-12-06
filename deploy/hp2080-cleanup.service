@@ -1,0 +1,17 @@
+[Unit]
+Description=Prune expired Humanity Protocol sessions
+ConditionPathExists=/var/lib/hp2080/ledger.sqlite
+
+[Service]
+Type=oneshot
+User=hp2080
+Group=hp2080
+WorkingDirectory=/srv/hp2080/apps/api
+ExecStart=/opt/hp2080/node/bin/node --import tsx src/pruneSessionsCli.ts /var/lib/hp2080/ledger.sqlite
+StateDirectory=hp2080
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict

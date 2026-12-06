@@ -1,0 +1,1 @@
+17 3 * * * root /usr/bin/systemctl start hp2080-cleanup.service

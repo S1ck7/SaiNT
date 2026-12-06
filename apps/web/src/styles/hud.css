@@ -1,0 +1,267 @@
+@theme {
+  --color-hud-bg: #05080f;
+  --color-hud-surface: #0b1220;
+  --color-hud-card: #0f172a;
+  --color-hud-cyan: #22d3ee;
+  --color-hud-red: #f43f5e;
+  --color-hud-emerald: #10b981;
+  --color-hud-amber: #f59e0b;
+  --color-hud-slate: #94a3b8;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, monospace;
+
+  --color-apple-canvas: #ebedf0;
+  --color-apple-ink: #111114;
+  --color-apple-secondary: #424248;
+  --color-apple-blue: #0071e3;
+  --color-apple-blue-hover: #0077ed;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: #ebedf0;
+  color: #111114;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+/* Clear keyboard focus ring across all interactive product controls */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #0071e3;
+  outline-offset: 2px;
+}
+
+/* Apple-inspired elevated white sheet with projector-safe contrast */
+.apple-sheet {
+  background-color: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.06),
+    0 14px 32px -12px rgba(15, 23, 42, 0.14);
+}
+
+.apple-input {
+  background-color: #ffffff;
+  border: 1.5px solid #9ca3af;
+  color: #111114;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.apple-input:hover {
+  border-color: #6b7280;
+}
+
+.apple-input:focus {
+  border-color: #0071e3;
+  outline: none;
+  box-shadow: 0 0 0 3.5px rgba(0, 113, 227, 0.2);
+}
+
+/* Dev-only forensic HUD utilities (used exclusively under /dev/* in development) */
+.hud-grid-bg {
+  color-scheme: dark;
+  background-color: #05080f;
+  background-image:
+    radial-gradient(ellipse 46% 52% at 0% 25%, rgba(244, 63, 94, 0.1), transparent 70%),
+    radial-gradient(ellipse 46% 52% at 100% 25%, rgba(34, 211, 238, 0.1), transparent 70%),
+    linear-gradient(rgba(34, 211, 238, 0.038) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.038) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+  background-attachment: fixed;
+}
+
+.hud-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.018) 0px,
+    rgba(255, 255, 255, 0.018) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.hud-corner {
+  position: relative;
+}
+
+.hud-corner::before,
+.hud-corner::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  border-color: var(--hud-accent, rgba(34, 211, 238, 0.85));
+}
+
+.hud-corner::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+  border-top-left-radius: 4px;
+}
+
+.hud-corner::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+  border-bottom-right-radius: 4px;
+}
+
+@keyframes hudPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+}
+
+.hud-pulse {
+  animation: hudPulse 2s ease-in-out infinite;
+}
+
+/* Guided CAPTCHA flow visual animations */
+@keyframes hpPhoneTilt {
+  0%,
+  100% {
+    transform: rotate(-16deg);
+  }
+  50% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes hpSoundWave {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  45% {
+    opacity: 1;
+  }
+}
+
+@keyframes hpSunPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.hp-phone-tilt {
+  transform-box: fill-box;
+  transform-origin: 50% 65%;
+  animation: hpPhoneTilt 2.2s ease-in-out infinite;
+}
+
+.hp-sound-wave-1 {
+  animation: hpSoundWave 1.5s ease-in-out infinite;
+}
+
+.hp-sound-wave-2 {
+  animation: hpSoundWave 1.5s ease-in-out 0.22s infinite;
+}
+
+.hp-sound-wave-3 {
+  animation: hpSoundWave 1.5s ease-in-out 0.44s infinite;
+}
+
+.hp-sun-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hpSunPulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-phone-tilt,
+  .hp-sound-wave-1,
+  .hp-sound-wave-2,
+  .hp-sound-wave-3,
+  .hp-sun-pulse {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Product pages backdrop: near-white with a few large, very soft colour washes in the corners
+   (calm, minimalist; fixed so it does not scroll with long pages). */
+.hp-app-backdrop {
+  position: relative;
+  isolation: isolate;
+  background-color: #f7f7f9;
+}
+.hp-app-backdrop::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 45% at 8% 0%, rgb(255 94 98 / 0.2), transparent 70%),
+    radial-gradient(50% 45% at 92% 6%, rgb(138 92 255 / 0.18), transparent 70%),
+    radial-gradient(60% 50% at 78% 104%, rgb(255 168 64 / 0.16), transparent 70%),
+    radial-gradient(50% 45% at 4% 100%, rgb(56 148 255 / 0.14), transparent 70%);
+}
+
+/* Full-screen CAPTCHA flash panels: full-strength light at the outer edge, then a long eased fade
+   (smoothstep-like, many stops so there is no visible band) towards the face in the middle. */
+.hp-flash-edge {
+  --hp-edge-fade: linear-gradient(
+    var(--hp-edge-dir),
+    #000 0%,
+    #000 60%,
+    rgb(0 0 0 / 0.85) 70%,
+    rgb(0 0 0 / 0.6) 80%,
+    rgb(0 0 0 / 0.3) 90%,
+    transparent 100%
+  );
+  -webkit-mask-image: var(--hp-edge-fade);
+  mask-image: var(--hp-edge-fade);
+  /* Glow builds up from the edge when the flash starts; it is done inside the 1 s white calibration
+     (FLASH_CALIBRATION_MS), before any scored red/cyan step. */
+  animation: hp-edge-glow-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* no red <-> cyan crossfade and solid light over most of each half: real phone faces failed with the
+     180 ms blur + narrow lit zone; hard steps on the server's 600 ms grid are what the scorer expects. */
+}
+.hp-flash-edge-left {
+  --hp-edge-dir: to right;
+  transform-origin: left center;
+}
+.hp-flash-edge-right {
+  --hp-edge-dir: to left;
+  transform-origin: right center;
+}
+@keyframes hp-edge-glow-in {
+  from {
+    opacity: 0.35;
+    transform: scaleX(0.45);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp-flash-edge {
+    animation: none;
+  }
+}

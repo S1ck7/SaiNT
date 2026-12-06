@@ -1,0 +1,14 @@
+{
+  "name": "@hp/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "dependencies": {
+    "@hp/liveness": "workspace:*",
+    "@hp/schema": "workspace:*",
+    "@noble/post-quantum": "^0.7.1"
+  }
+}
